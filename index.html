@@ -289,6 +289,57 @@
     border-radius:8px; opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease; z-index:60;
   }
   .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+  /* 오늘의 흐름 (평일 루틴) */
+  .rt-card{ background:var(--paper-raised); border:1.5px solid var(--rule); border-radius:12px; padding:10px 14px 12px; margin-bottom:22px; }
+  .rt-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+  .rt-title{ font-family:'Noto Serif KR',serif; font-size:14px; font-weight:700; color:var(--rule); }
+  .rt-toggle{ font-family:inherit; font-size:12.5px; font-weight:600; color:var(--ink-soft); background:none; border:none; cursor:pointer; padding:6px 2px; }
+  .rt-rest{ font-size:13.5px; color:var(--muted); padding:6px 2px 4px; }
+  .rt-line{ padding:9px 0; border-top:1px dashed var(--rule); -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+  .rt-line:first-of-type{ border-top:none; }
+  .rt-line.prev{ opacity:.45; }
+  .rt-top{ display:flex; align-items:baseline; gap:10px; }
+  .rt-time{ flex-shrink:0; min-width:40px; font-size:12px; color:var(--ink-soft); font-weight:600; }
+  .rt-name{ font-size:15px; font-weight:500; }
+  .rt-line.cur .rt-time{ color:var(--red); }
+  .rt-line.cur .rt-name{ font-size:18px; font-weight:700; }
+  .rt-now{ font-size:11px; font-weight:650; color:#fff; background:var(--red); border-radius:8px; padding:1px 7px; }
+  .rt-count{ font-size:12px; color:var(--muted); }
+  .rt-note{ margin:4px 0 0 50px; font-size:13.5px; color:var(--ink-soft); line-height:1.45; }
+  .rt-body{ margin:6px 0 0 50px; }
+  .rt-item{ display:flex; align-items:flex-start; gap:10px; padding:5px 0; }
+  .rt-item .item-text{ cursor:default; }
+  .rt-place{ margin-top:6px; font-family:inherit; font-size:13px; font-weight:650; color:var(--red); background:none; border:1px dashed var(--red); border-radius:999px; padding:5px 13px; cursor:pointer; }
+  .rt-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .rt-chip{ font-family:inherit; font-size:13.5px; font-weight:600; color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-radius:999px; padding:5px 11px; }
+  .rt-chip.add{ border-style:dashed; color:var(--ink-soft); background:none; cursor:pointer; }
+  .rt-full{ margin-top:6px; border-top:1.5px solid var(--rule); padding-top:8px; }
+  .rt-row{ display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px dashed var(--line); }
+  .rt-row .rt-name{ flex:1; min-width:0; font-size:14.5px; }
+  .rt-badge{ font-size:11px; font-weight:650; color:var(--red); }
+  .rt-pencil{ flex-shrink:0; width:28px; height:28px; background:none; border:none; color:var(--muted); cursor:pointer; padding:0; display:flex; align-items:center; justify-content:center; }
+  .rt-sub{ font-size:11.5px; font-weight:650; color:var(--muted); margin:14px 0 6px 2px; }
+  .rt-btn{ font-family:inherit; font-size:13px; font-weight:650; color:var(--ink-soft); background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 12px; cursor:pointer; margin-right:6px; }
+  .rt-rule{ font-size:14px; line-height:1.45; padding:4px 6px; border-radius:4px; outline:none; }
+  .rt-rule:focus{ background:var(--rule-soft); }
+  .rt-hint{ font-size:11.5px; color:var(--muted); margin-top:10px; }
+  .rt-form label{ display:block; font-size:11.5px; font-weight:650; color:var(--muted); margin:12px 0 5px 2px; }
+  .rt-form input[type=text], .rt-form input[type=time], .rt-form textarea, .rt-form select{
+    width:100%; font-family:inherit; font-size:16px; font-weight:500; color:var(--ink); background:var(--paper-raised);
+    border:1px solid var(--line); border-radius:8px; padding:9px 10px; outline:none;
+  }
+  .rt-form textarea{ min-height:64px; resize:vertical; }
+  .rt-form .rt-check{ display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:var(--ink-soft); margin:10px 0 0; }
+  .rt-form .rt-check input{ width:20px; height:20px; }
+  .rt-mrow{ display:flex; gap:6px; align-items:center; margin-bottom:8px; }
+  .rt-mrow select{ width:72px; flex-shrink:0; }
+  .rt-mrow input{ flex:1; min-width:0; }
+  .rt-pick{ display:flex; align-items:center; gap:10px; padding:9px 2px; border-bottom:1px dashed var(--line); cursor:pointer; }
+  .rt-pick .box{ flex-shrink:0; width:20px; height:20px; border:1.6px solid var(--rule); border-radius:5px; background:var(--paper-raised); display:flex; align-items:center; justify-content:center; color:#fff; font-size:13px; }
+  .rt-pick.on .box{ background:var(--red); border-color:var(--red); }
+  .rt-pick .t{ flex:1; min-width:0; font-size:16px; font-weight:500; word-break:break-word; }
+  .rt-pick .s{ font-size:11px; color:var(--muted); flex-shrink:0; }
+  .blk-tag{ flex-shrink:0; font-size:11px; font-weight:650; color:var(--red); background:var(--red-soft); border-radius:6px; padding:1px 6px; margin-top:3px; }
   @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
 </style>
 </head>
@@ -366,6 +417,8 @@
   </div>
 </div>
 
+<div class="sheet-overlay" id="rtSheet"><div class="sheet rt-form" id="rtSheetBody"></div></div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -383,6 +436,7 @@
   let selSlot = 'before';
   let selRecurring = false;
   let loaded = false;
+  let routine = null; // 오늘의 흐름: { days, blocks, menu, rules }
 
   const mainContent = document.getElementById('mainContent');
   const todayLine = document.getElementById('todayLine');
@@ -442,7 +496,7 @@
       const res = await fetch(API, {
         method:'POST',
         headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ todos, history, rules })
+        body: JSON.stringify({ todos, history, rules, routine })
       });
       if(!res.ok) throw new Error('save failed');
       setSync('ok');
@@ -886,6 +940,7 @@
 
   function buildLayout(){
     mainContent.innerHTML =
+      '<div id="routineCard"></div>' +
       '<div id="overduePanel"></div>' +
       '<div class="add-panel">' +
         '<input type="text" id="addInput" placeholder="할일을 입력하고 Enter" autocomplete="off">' +
@@ -1023,7 +1078,7 @@
 
   function renderOverdue(){
     const overduePanel = document.getElementById('overduePanel');
-    const overdue = todos.filter(t => t.date < currentTodayIso);
+    const overdue = todos.filter(t => t.date < currentTodayIso && !(t.block && t.date >= logicalIso()));
     overduePanel.innerHTML = '';
     if(overdue.length===0) return;
 
@@ -1052,7 +1107,7 @@
       select.onchange = ()=>{
         if(!select.value) return;
         const [newIso, newSlot] = select.value.split('|');
-        t.date = newIso; t.slot = newSlot;
+        t.date = newIso; t.slot = newSlot; delete t.block;
         persist(); renderAll();
         showToast('일정을 옮겼어요');
       };
@@ -1071,6 +1126,7 @@
   function completeTodo(id){
     const el = document.getElementById('item-'+id);
     if(el) el.classList.add('removing');
+    document.querySelectorAll('.rt-item[data-id="'+id+'"]').forEach(n=> n.style.opacity='0');
     setTimeout(()=>{
       const t = todos.find(x=>x.id===id);
       const wasRecurring = t && t.isRecurringType;
@@ -1134,7 +1190,7 @@
     moveSel.onchange = ()=>{
       if(!moveSel.value) return;
       const [newIso, newSlot] = moveSel.value.split('|');
-      t.date = newIso; t.slot = newSlot;
+      t.date = newIso; t.slot = newSlot; delete t.block;
       persist(); renderAll();
       showToast('일정을 옮겼어요');
     };
@@ -1156,7 +1212,12 @@
     copyBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5.4" y="5.4" width="8.4" height="8.4" rx="2"/><path d="M10.6 5.4V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4.6a2 2 0 0 0 2 2h1.4"/></svg>';
     copyBtn.onclick = ()=> copyToNextDay(t.id);
 
-    li.appendChild(textEl); li.appendChild(moveWrap); li.appendChild(postponeBtn); li.appendChild(copyBtn); li.appendChild(del);
+    li.appendChild(textEl);
+    if(t.block && routine){
+      const bk = routine.blocks.find(b=> b.id===t.block);
+      if(bk){ const tag = document.createElement('span'); tag.className = 'blk-tag'; tag.textContent = bk.title; li.appendChild(tag); }
+    }
+    li.appendChild(moveWrap); li.appendChild(postponeBtn); li.appendChild(copyBtn); li.appendChild(del);
     return li;
   }
 
@@ -1173,7 +1234,7 @@
       const isWeekend = nd.getDay()===0 || nd.getDay()===6;
       newSlot = isWeekend ? 'weekend' : 'before';
     }
-    t.date = newDate; t.slot = newSlot;
+    t.date = newDate; t.slot = newSlot; delete t.block;
     persist(); renderAll();
     showToast(dayLabelFor(newDate)+' · '+slotLabel(newSlot)+'로 미뤘어요');
   }
@@ -1260,9 +1321,408 @@
     todayLine.textContent = days[0].dayName+'요일 '+days[0].dateLabel+' 기준 · 오늘부터 7일';
     renderDatePills();
     renderSlotRow();
+    renderRoutine();
     renderOverdue();
     renderDays();
     renderRecurChips();
+  }
+
+  /* ---------- 오늘의 흐름 (평일 루틴) ----------
+     시각이 있는 블록 목록(routine.blocks)은 할일 데이터와 따로 저장함. 할일에는 선택적으로 block(블록 id)만 붙음.
+     하루의 끝은 새벽 4시: 그 전까지는 아직 '어제'로 봄 (23:30 자유시간·01:00 취침 때 할일이 사라지지 않게). */
+  const DAY_START_HOUR = 4;
+  const RT_ICONS = ['🎬','🧩','🧹','📞','📖','☕','🎵','🍪','🌿','✏️','🛁','🎮','🚶','🧶','🍎','💤'];
+
+  function defaultRoutine(){
+    return {
+      days: [1,2,3,4,5],
+      blocks: [
+        { id:'b-wake',  time:'10:00', title:'기상·아침 식사', note:'햇빛 보며 시야 넓히기 1분 · 단백질 아침 · 식사가 끝나면 가계부, 영단어 10개 (10분)', place:false, menu:false },
+        { id:'b-gold',  time:'11:00', title:'골든타임', note:'14:00까지 · 가장 에너지가 많이 드는 일을 먼저', place:true, menu:false },
+        { id:'b-work',  time:'14:00', title:'출근·수업', note:'쉬는 종이 울리면 한숨 3회 (코로 두 번 들이마시고 입으로 길게 내쉬기)', place:false, menu:false },
+        { id:'b-home',  time:'22:30', title:'퇴근 직후·저녁 식사', note:'수업 노트 닫기 · 내일 골든타임에 첫 할 일 하나만 배치 · 23시 이후 수업 준비·업무 금지', place:false, menu:false },
+        { id:'b-chore', time:'23:00', title:'집안일', note:'설거지·정리·빨래 개기', place:true, menu:false },
+        { id:'b-free',  time:'23:30', title:'자유시간', note:'수업 준비·업무만 빼고 마음대로', place:true, menu:true },
+        { id:'b-wash',  time:'00:40', title:'세수·양치', note:'', place:false, menu:false },
+        { id:'b-bed',   time:'01:00', title:'침대·오디오북', note:'퍼즐은 끄고 오디오북 타이머 20~30분 · 1시 30분쯤 잠들기 · 침대는 잠자는 곳으로만', place:false, menu:false }
+      ],
+      menu: [
+        { id:'m-movie', icon:'🎬', label:'영화·드라마' },
+        { id:'m-puzzle', icon:'🧩', label:'퍼즐' },
+        { id:'m-tidy', icon:'🧹', label:'15분 정리' },
+        { id:'m-call', icon:'📞', label:'연락' }
+      ],
+      rules: [
+        '가계부와 영단어는 아침 식사 후에',
+        '22:30 이후엔 수업 준비를 하지 않기',
+        '침대에서는 퍼즐을 끄고 오디오북 타이머만'
+      ]
+    };
+  }
+  function normalizeRoutine(r){
+    if(!r || !Array.isArray(r.blocks)) return defaultRoutine();
+    if(!Array.isArray(r.days)) r.days = [1,2,3,4,5];
+    if(!Array.isArray(r.menu)) r.menu = [];
+    if(!Array.isArray(r.rules)) r.rules = [];
+    return r;
+  }
+
+  // 새벽 4시 이전이면 아직 어제로 치는 '하루 기준 날짜'
+  function logicalIso(){
+    const d = new Date(Date.now() - DAY_START_HOUR*3600000);
+    return toIso(d);
+  }
+  function timeMin(hhmm){
+    const parts = (hhmm||'0:0').split(':');
+    const h = parseInt(parts[0],10)||0, m = parseInt(parts[1],10)||0;
+    return h*60 + m + (h < DAY_START_HOUR ? 1440 : 0);
+  }
+  function nowMin(){
+    const d = new Date();
+    return d.getHours()*60 + d.getMinutes() + (d.getHours() < DAY_START_HOUR ? 1440 : 0);
+  }
+  function sortedBlocks(){ return routine.blocks.slice().sort((a,b)=> timeMin(a.time)-timeMin(b.time)); }
+  function routineActiveToday(){ return routine.days.indexOf(new Date(logicalIso()+'T00:00:00').getDay()) >= 0; }
+  function placedFor(blockId){
+    const L = logicalIso();
+    return todos.filter(t=> t.block===blockId && t.date===L).sort((a,b)=> kindRank(a)-kindRank(b));
+  }
+  function mk(tag, cls, text){
+    const e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text!=null) e.textContent = text;
+    return e;
+  }
+
+  // 배치한 할일이 하루가 지나도 안 끝났으면 오늘로 넘기고 배치는 풀어줌 (미루기 버튼과 같은 규칙: 평일 출근전 / 주말 하루)
+  function rollPlaced(){
+    const L = logicalIso();
+    const wk = (()=>{ const w = new Date(L+'T00:00:00').getDay(); return w===0 || w===6; })();
+    let moved = 0;
+    todos.forEach(t=>{
+      if(t.block && t.date < L){
+        t.date = L;
+        t.slot = wk ? 'weekend' : 'before';
+        delete t.block;
+        moved++;
+      }
+    });
+    return moved;
+  }
+
+  let rtOpen = false;
+
+  function attachLongPress(node, fn){
+    let timer = null;
+    const skip = e => e.target && e.target.closest && e.target.closest('button,.rt-item');
+    node.addEventListener('pointerdown', e=>{ if(skip(e)) return; clearTimeout(timer); timer = setTimeout(fn, 550); });
+    ['pointerup','pointercancel','pointerleave'].forEach(ev=> node.addEventListener(ev, ()=> clearTimeout(timer)));
+    node.addEventListener('contextmenu', e=>{ e.preventDefault(); if(!skip(e)) fn(); });
+  }
+
+  function buildRtItem(t){
+    const row = mk('div','rt-item');
+    row.dataset.id = t.id;
+    const check = mk('button','check');
+    check.type = 'button'; check.setAttribute('aria-label','완료');
+    check.innerHTML = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2L4.6 9L10 3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    check.onclick = ()=> completeTodo(t.id);
+    row.appendChild(check);
+    row.appendChild(mk('div','item-text '+kindClass(t), t.text));
+    return row;
+  }
+
+  function buildMenuChips(){
+    const wrap = mk('div','rt-chips');
+    routine.menu.forEach(m=> wrap.appendChild(mk('span','rt-chip', (m.icon ? m.icon+' ' : '')+m.label)));
+    const add = mk('button','rt-chip add','+ 추가');
+    add.type = 'button';
+    add.onclick = ()=> openMenuSheet(true);
+    wrap.appendChild(add);
+    return wrap;
+  }
+
+  function buildLine(b, kind){
+    const line = mk('div','rt-line '+kind);
+    line.dataset.block = b.id;
+    const top = mk('div','rt-top');
+    top.appendChild(mk('span','rt-time', b.time));
+    top.appendChild(mk('span','rt-name', b.title));
+    const placed = placedFor(b.id);
+    if(kind==='cur') top.appendChild(mk('span','rt-now','지금'));
+    else if(placed.length) top.appendChild(mk('span','rt-count','· '+placed.length));
+    line.appendChild(top);
+    if(kind==='cur'){
+      if(b.note) line.appendChild(mk('div','rt-note', b.note));
+      if(b.place || placed.length || b.menu){
+        const body = mk('div','rt-body');
+        placed.forEach(t=> body.appendChild(buildRtItem(t)));
+        if(b.place){
+          const pb = mk('button','rt-place','+ 배치');
+          pb.type = 'button';
+          pb.onclick = ()=> openPicker(b.id, 'today');
+          body.appendChild(pb);
+        }
+        if(b.menu) body.appendChild(buildMenuChips());
+        line.appendChild(body);
+      }
+    }
+    attachLongPress(line, ()=> openBlockSheet(b.id));
+    return line;
+  }
+
+  function buildRoutineFull(){
+    const full = mk('div','rt-full');
+    const PENCIL = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2.5l2.5 2.5L5.5 13H3v-2.5z"/></svg>';
+    sortedBlocks().forEach(b=>{
+      const row = mk('div','rt-row');
+      row.dataset.block = b.id;
+      row.appendChild(mk('span','rt-time', b.time));
+      row.appendChild(mk('span','rt-name', b.title));
+      if(b.place) row.appendChild(mk('span','rt-badge','배치'));
+      const pen = mk('button','rt-pencil');
+      pen.type = 'button'; pen.setAttribute('aria-label','블록 수정'); pen.innerHTML = PENCIL;
+      pen.onclick = ()=> openBlockSheet(b.id);
+      row.appendChild(pen);
+      full.appendChild(row);
+    });
+    const addB = mk('button','rt-btn','+ 블록 추가');
+    addB.type = 'button'; addB.style.marginTop = '10px';
+    addB.onclick = ()=> openBlockSheet(null);
+    full.appendChild(addB);
+    const menuB = mk('button','rt-btn','빈 시간 메뉴 편집');
+    menuB.type = 'button'; menuB.onclick = ()=> openMenuSheet(false);
+    full.appendChild(menuB);
+
+    full.appendChild(mk('div','rt-sub','루틴을 쓰는 요일'));
+    const wd = mk('div','wd');
+    [1,2,3,4,5,6,0].forEach(d=>{
+      const b = mk('button', routine.days.indexOf(d)>=0 ? 'on' : '', DOW[d]);
+      b.type = 'button'; b.dataset.d = String(d);
+      b.onclick = ()=>{
+        const i = routine.days.indexOf(d);
+        if(i>=0) routine.days.splice(i,1); else routine.days.push(d);
+        persist(); renderRoutine();
+      };
+      wd.appendChild(b);
+    });
+    full.appendChild(wd);
+
+    full.appendChild(mk('div','rt-sub','3대 원칙 (눌러서 수정, 비우면 삭제)'));
+    routine.rules.forEach((txt, i)=>{
+      const r = mk('div','rt-rule', txt);
+      r.contentEditable = 'true'; r.spellcheck = false; r.dataset.i = String(i);
+      r.onblur = ()=>{
+        const v = r.textContent.trim();
+        if(v) routine.rules[i] = v; else routine.rules.splice(i,1);
+        persist(); renderRoutine();
+      };
+      r.onkeydown = e=>{ if(e.key==='Enter'){ e.preventDefault(); r.blur(); } };
+      full.appendChild(r);
+    });
+    const addR = mk('button','rt-btn','+ 원칙 추가');
+    addR.type = 'button'; addR.style.marginTop = '6px';
+    addR.onclick = ()=>{ routine.rules.push('새 원칙'); persist(); renderRoutine(); showToast('"새 원칙"을 눌러 고쳐주세요'); };
+    full.appendChild(addR);
+    full.appendChild(mk('div','rt-hint','줄을 길게 누르거나 연필을 누르면 시간·내용을 고칠 수 있어요.'));
+    return full;
+  }
+
+  function renderRoutine(){
+    const box = document.getElementById('routineCard');
+    if(!box || !routine) return;
+    box.innerHTML = '';
+    const card = mk('div','rt-card');
+    const head = mk('div','rt-head');
+    head.appendChild(mk('span','rt-title','오늘의 흐름'));
+    const tog = mk('button','rt-toggle', rtOpen ? '접기' : '전체 보기');
+    tog.type = 'button'; tog.id = 'rtToggle';
+    tog.onclick = ()=>{ rtOpen = !rtOpen; renderRoutine(); };
+    head.appendChild(tog);
+    card.appendChild(head);
+
+    if(!routineActiveToday()){
+      card.appendChild(mk('div','rt-rest','오늘은 루틴을 쉬는 날이에요'));
+    } else {
+      const bl = sortedBlocks();
+      if(bl.length===0){
+        card.appendChild(mk('div','rt-rest','블록이 없어요. 전체 보기에서 추가해주세요.'));
+      } else {
+        let cur = -1;
+        bl.forEach((b,i)=>{ if(timeMin(b.time) <= nowMin()) cur = i; });
+        const idxs = cur < 0 ? [0,1] : [cur-1, cur, cur+1];
+        idxs.forEach(i=>{
+          const b = bl[i];
+          if(!b) return;
+          card.appendChild(buildLine(b, i===cur ? 'cur' : (i<cur ? 'prev' : 'next')));
+        });
+      }
+    }
+    if(rtOpen) card.appendChild(buildRoutineFull());
+    box.appendChild(card);
+  }
+
+  /* --- 시트(아래에서 올라오는 창) --- */
+  const rtOverlay = document.getElementById('rtSheet');
+  const rtBody = document.getElementById('rtSheetBody');
+  function openSheet(build){ rtBody.innerHTML = ''; build(rtBody); rtOverlay.classList.add('show'); }
+  function closeSheet(){ rtOverlay.classList.remove('show'); }
+  rtOverlay.addEventListener('click', e=>{ if(e.target===rtOverlay) closeSheet(); });
+
+  function sheetBtns(parent, defs){
+    const row = mk('div','sheet-btns');
+    defs.forEach(d=>{
+      const b = mk('button','btn'+(d.primary ? '' : ' ghost'), d.label);
+      b.type = 'button';
+      if(d.primary){ b.style.background = d.danger ? 'var(--coral)' : 'var(--red)'; b.style.color = '#fff'; }
+      if(d.id) b.id = d.id;
+      b.onclick = d.fn;
+      row.appendChild(b);
+    });
+    parent.appendChild(row);
+  }
+  function labelEl(parent, text){ parent.appendChild(mk('label',null,text)); }
+  function checkRow(parent, text, checked){
+    const wrap = mk('label','rt-check');
+    const inp = document.createElement('input');
+    inp.type = 'checkbox'; inp.checked = !!checked;
+    wrap.appendChild(inp); wrap.appendChild(document.createTextNode(text));
+    parent.appendChild(wrap);
+    return inp;
+  }
+
+  function openBlockSheet(id){
+    const b = id ? routine.blocks.find(x=> x.id===id) : null;
+    openSheet(body=>{
+      body.appendChild(mk('h3',null, b ? '블록 수정' : '블록 추가'));
+      labelEl(body,'시간');
+      const time = document.createElement('input'); time.type = 'time'; time.id = 'rtbTime'; time.value = b ? b.time : '12:00';
+      body.appendChild(time);
+      labelEl(body,'이름');
+      const title = document.createElement('input'); title.type = 'text'; title.id = 'rtbTitle'; title.value = b ? b.title : '';
+      title.setAttribute('autocomplete','off');
+      body.appendChild(title);
+      labelEl(body,'내용');
+      const note = document.createElement('textarea'); note.id = 'rtbNote'; note.value = b ? (b.note||'') : '';
+      body.appendChild(note);
+      const place = checkRow(body,'할일 배치 버튼 보이기', b ? b.place : false); place.id = 'rtbPlace';
+      const menu = checkRow(body,'빈 시간 메뉴 보이기', b ? b.menu : false); menu.id = 'rtbMenu';
+      const defs = [];
+      if(b) defs.push({ label:'삭제', fn:()=>{
+        if(!window.confirm('"'+b.title+'" 블록을 삭제할까요?\n배치해둔 할일은 지워지지 않고 배치만 풀려요.')) return;
+        routine.blocks = routine.blocks.filter(x=> x.id!==b.id);
+        todos.forEach(t=>{ if(t.block===b.id) delete t.block; });
+        persist(); renderAll(); closeSheet(); showToast('블록을 삭제했어요');
+      }});
+      defs.push({ label:'취소', fn:closeSheet });
+      defs.push({ label:'저장', primary:true, id:'rtbSave', fn:()=>{
+        const tt = title.value.trim();
+        if(!tt){ showToast('이름을 입력해주세요'); return; }
+        if(!time.value){ showToast('시간을 입력해주세요'); return; }
+        if(b){ b.time = time.value; b.title = tt; b.note = note.value.trim(); b.place = place.checked; b.menu = menu.checked; }
+        else routine.blocks.push({ id:uid(), time:time.value, title:tt, note:note.value.trim(), place:place.checked, menu:menu.checked });
+        persist(); renderAll(); closeSheet();
+        showToast(b ? '수정했어요' : '블록을 추가했어요');
+      }});
+      sheetBtns(body, defs);
+    });
+  }
+
+  function openMenuSheet(addNew){
+    const draft = routine.menu.map(m=> ({ id:m.id, icon:m.icon, label:m.label }));
+    if(addNew) draft.push({ id:uid(), icon:RT_ICONS[0], label:'' });
+    openSheet(body=>{
+      body.appendChild(mk('h3',null,'빈 시간 메뉴'));
+      const list = mk('div'); list.id = 'rtMenuList';
+      body.appendChild(list);
+      const paint = ()=>{
+        list.innerHTML = '';
+        draft.forEach((m,i)=>{
+          const row = mk('div','rt-mrow');
+          const sel = document.createElement('select'); sel.setAttribute('aria-label','아이콘');
+          RT_ICONS.concat(RT_ICONS.indexOf(m.icon)<0 && m.icon ? [m.icon] : []).forEach(ic=>{
+            const o = document.createElement('option'); o.value = ic; o.textContent = ic; if(ic===m.icon) o.selected = true; sel.appendChild(o);
+          });
+          sel.onchange = ()=>{ m.icon = sel.value; };
+          const inp = document.createElement('input'); inp.type = 'text'; inp.value = m.label; inp.placeholder = '예: 산책';
+          inp.setAttribute('autocomplete','off'); inp.oninput = ()=>{ m.label = inp.value; };
+          const del = mk('button','rt-pencil'); del.type = 'button'; del.setAttribute('aria-label','삭제');
+          del.innerHTML = '<svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 3L12 12M12 3L3 12"/></svg>';
+          del.onclick = ()=>{ draft.splice(i,1); paint(); };
+          row.appendChild(sel); row.appendChild(inp); row.appendChild(del);
+          list.appendChild(row);
+        });
+      };
+      paint();
+      const add = mk('button','rt-btn','+ 항목 추가'); add.type = 'button'; add.id = 'rtMenuAdd';
+      add.onclick = ()=>{ draft.push({ id:uid(), icon:RT_ICONS[0], label:'' }); paint(); };
+      body.appendChild(add);
+      sheetBtns(body, [
+        { label:'취소', fn:closeSheet },
+        { label:'저장', primary:true, id:'rtMenuSave', fn:()=>{
+          routine.menu = draft.filter(m=> m.label.trim()).map(m=> ({ id:m.id, icon:m.icon, label:m.label.trim() }));
+          persist(); renderRoutine(); closeSheet(); showToast('메뉴를 저장했어요');
+        }}
+      ]);
+    });
+  }
+
+  // 배치: 기존 할일 목록에서 골라 이 블록에 넣음 (오늘/내일)
+  function openPicker(blockId, which){
+    const b = routine.blocks.find(x=> x.id===blockId);
+    if(!b) return;
+    const L = logicalIso();
+    const target = which==='tomorrow' ? addDaysIso(L, 1) : L;
+    const cands = todos.filter(t=> t.date===target).sort((a,bb)=> kindRank(a)-kindRank(bb));
+    const chosen = new Set(cands.filter(t=> t.block===blockId).map(t=> t.id));
+    openSheet(body=>{
+      body.appendChild(mk('h3',null, b.title+'에 배치'));
+      const seg = mk('div','seg'); seg.style.marginBottom = '10px';
+      [['today','오늘'],['tomorrow','내일']].forEach(([k,lab])=>{
+        const sb = mk('button','slot-btn'+(which===k?' selected':''), lab);
+        sb.type = 'button'; sb.dataset.which = k;
+        sb.onclick = ()=> openPicker(blockId, k);
+        seg.appendChild(sb);
+      });
+      body.appendChild(seg);
+      const list = mk('div'); list.id = 'rtPickList';
+      body.appendChild(list);
+      let confirmBtn = null;
+      const refresh = ()=>{ if(confirmBtn) confirmBtn.textContent = chosen.size+'개 배치하기'; };
+      if(cands.length===0){
+        list.appendChild(mk('div','cycle-empty', (which==='tomorrow' ? '내일' : '오늘')+' 할일이 아직 없어요. 먼저 할일을 추가해주세요.'));
+      }
+      cands.forEach(t=>{
+        const row = mk('div','rt-pick'+(chosen.has(t.id)?' on':''));
+        row.dataset.id = t.id;
+        const box = mk('span','box', chosen.has(t.id) ? '✓' : '');
+        row.appendChild(box);
+        row.appendChild(mk('span','t '+kindClass(t), t.text));
+        let sub = slotLabel(t.slot);
+        if(t.block && t.block!==blockId){ const ob = routine.blocks.find(x=> x.id===t.block); if(ob) sub = ob.title; }
+        row.appendChild(mk('span','s', sub));
+        row.onclick = ()=>{
+          if(chosen.has(t.id)) chosen.delete(t.id); else chosen.add(t.id);
+          row.classList.toggle('on', chosen.has(t.id));
+          box.textContent = chosen.has(t.id) ? '✓' : '';
+          refresh();
+        };
+        list.appendChild(row);
+      });
+      sheetBtns(body, [
+        { label:'취소', fn:closeSheet },
+        { label:'0개 배치하기', primary:true, id:'rtPickOk', fn:()=>{
+          cands.forEach(t=>{
+            if(chosen.has(t.id)) t.block = blockId;
+            else if(t.block===blockId) delete t.block;
+          });
+          persist(); renderAll(); closeSheet();
+          showToast(chosen.size ? chosen.size+'개를 배치했어요' : '배치를 비웠어요');
+        }}
+      ]);
+      confirmBtn = document.getElementById('rtPickOk');
+      refresh();
+    });
   }
 
   setupSettings();
@@ -1271,25 +1731,33 @@
     buildDays();
     try{
       const raw = await loadRemote();
-      if(Array.isArray(raw)){ todos = raw; history = {}; rules = {}; } // 예전 형식(배열)과의 호환
-      else { todos = raw.todos || []; history = raw.history || {}; rules = raw.rules || {}; }
+      if(Array.isArray(raw)){ todos = raw; history = {}; rules = {}; routine = null; } // 예전 형식(배열)과의 호환
+      else { todos = raw.todos || []; history = raw.history || {}; rules = raw.rules || {}; routine = raw.routine || null; }
     }catch(e){
-      todos = []; history = {}; rules = {};
+      todos = []; history = {}; rules = {}; routine = null;
       setSync('offline');
       showToast('목록을 불러오지 못했어요. 새로고침해보세요.');
     }
-    if(autoGenerateAll()) persist();
+    routine = normalizeRoutine(routine);
+    const rolled = rollPlaced();
+    if(autoGenerateAll() || rolled) persist();
     buildLayout();
     document.getElementById('addBtn').addEventListener('click', addTodo);
     document.getElementById('addInput').addEventListener('keydown', e=>{ if(e.key==='Enter') addTodo(); });
     renderAll();
     loaded = true;
+    if(rolled) showToast('못 끝낸 배치 할일 '+rolled+'개를 오늘로 넘겼어요');
   }
 
   setInterval(()=>{
     const now = new Date();
     const iso = toIso(new Date(now.getFullYear(), now.getMonth(), now.getDate()));
     if(iso !== currentTodayIso){ buildDays(); if(selOffset>=7) selOffset=0; renderAll(); }
+    if(loaded){
+      const moved = rollPlaced();
+      if(moved){ persist(); renderAll(); showToast('못 끝낸 배치 할일 '+moved+'개를 오늘로 넘겼어요'); }
+      else renderRoutine();
+    }
   }, 60000);
   // 화면 확대 차단 (iOS 핀치/더블탭)
   ['gesturestart','gesturechange','gestureend'].forEach(ev=> document.addEventListener(ev, e=> e.preventDefault()));
@@ -1302,8 +1770,9 @@
       if(iso !== currentTodayIso){ buildDays(); renderAll(); }
       try{
         const raw = await loadRemote();
-        if(Array.isArray(raw)){ todos = raw; } else { todos = raw.todos || []; history = raw.history || history; rules = raw.rules || rules; }
-        if(autoGenerateAll()) persist();
+        if(Array.isArray(raw)){ todos = raw; } else { todos = raw.todos || []; history = raw.history || history; rules = raw.rules || rules; routine = normalizeRoutine(raw.routine || routine); }
+        const rolled = rollPlaced();
+        if(autoGenerateAll() || rolled) persist();
         renderAll(); setSync('ok');
       }
       catch(e){ setSync('offline'); }
