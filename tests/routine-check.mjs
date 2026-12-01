@@ -325,5 +325,20 @@ await ok('이미 저장돼 있던 루틴(바로가기 항목 없음)도 퇴근 �
   { id: 'b-gold', time: '11:00', title: '골든타임', note: '', place: true, menu: false },
   { id: 'b-home', time: '22:30', title: '퇴근 직후·저녁 식사', note: '', place: false, menu: false } ] } });
 
+await ok('지나간 블록(골든타임)에 배치한 할일 내용도 지난 줄·전체 보기에 보이고, 거기서 완료할 수 있음', at('2026-12-01', '14:41'), async ({ page, state }) => {
+  assert.equal(await page.locator('.rt-line.prev .rt-item .item-text').textContent(), '수업 준비');
+  assert.equal(await page.locator('.rt-line.prev .rt-item').count(), 1);
+  await page.click('#rtToggle');
+  assert.equal(await page.locator('.rt-full .rt-item .item-text').textContent(), '수업 준비');
+  await page.click('.rt-line.prev .rt-item .check');
+  await page.waitForTimeout(700);
+  assert.equal(state.data.todos.some(x => x.id === 'g1'), false);
+  assert.equal(await page.locator('.rt-item').count(), 0);
+}, { todos: [td('g1', '수업 준비', '2026-12-01', { block: 'b-gold' })], history: {}, rules: {} });
+
+await ok('다음 줄(자유시간 전 시간대)에 배치한 할일도 미리 보임', at('2026-12-01', '23:10'), async ({ page }) => {
+  assert.equal(await page.locator('.rt-line.next .rt-item .item-text').textContent(), '영화 보기');
+}, { todos: [td('m1', '영화 보기', '2026-12-01', { slot: 'after', block: 'b-free' })], history: {}, rules: {} });
+
 console.log(`\n${n} routine tests passed`);
 await browser.close();

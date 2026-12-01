@@ -297,7 +297,7 @@
   .rt-rest{ font-size:13.5px; color:var(--muted); padding:6px 2px 4px; }
   .rt-line{ padding:9px 0; border-top:1px dashed var(--rule); -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
   .rt-line:first-of-type{ border-top:none; }
-  .rt-line.prev{ opacity:.45; }
+  .rt-line.prev .rt-top, .rt-line.prev .rt-note{ opacity:.45; }
   .rt-top{ display:flex; align-items:baseline; gap:10px; }
   .rt-time{ flex-shrink:0; min-width:40px; font-size:12px; color:var(--ink-soft); font-weight:600; }
   .rt-name{ font-size:15px; font-weight:500; }
@@ -1453,8 +1453,12 @@
     top.appendChild(mk('span','rt-name', b.title));
     const placed = placedFor(b.id);
     if(kind==='cur') top.appendChild(mk('span','rt-now','지금'));
-    else if(placed.length) top.appendChild(mk('span','rt-count','· '+placed.length));
     line.appendChild(top);
+    if(kind!=='cur' && placed.length){
+      const pbody = mk('div','rt-body');
+      placed.forEach(t=> pbody.appendChild(buildRtItem(t)));
+      line.appendChild(pbody);
+    }
     if(kind==='cur'){
       if(b.note) line.appendChild(mk('div','rt-note', b.note));
       if(b.place || placed.length || b.menu){
@@ -1501,6 +1505,13 @@
       pen.onclick = ()=> openBlockSheet(b.id);
       row.appendChild(pen);
       full.appendChild(row);
+      const pl = placedFor(b.id);
+      if(pl.length){
+        const pbody = mk('div','rt-body');
+        pbody.style.margin = '0 0 4px 50px';
+        pl.forEach(t=> pbody.appendChild(buildRtItem(t)));
+        full.appendChild(pbody);
+      }
     });
     const addB = mk('button','rt-btn','+ 블록 추가');
     addB.type = 'button'; addB.style.marginTop = '10px';
