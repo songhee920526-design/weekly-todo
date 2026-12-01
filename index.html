@@ -334,6 +334,9 @@
   .rt-mrow{ display:flex; gap:6px; align-items:center; margin-bottom:8px; }
   .rt-mrow select{ width:72px; flex-shrink:0; }
   .rt-mrow input{ flex:1; min-width:0; }
+  .rt-plan{ display:flex; align-items:center; gap:10px; padding:8px 2px; border-bottom:1px dashed var(--line); }
+  .rt-plan .t{ flex:1; min-width:0; font-size:16px; font-weight:500; word-break:break-word; }
+  .rt-plan select{ width:128px; flex-shrink:0; }
   .rt-pick{ display:flex; align-items:center; gap:10px; padding:9px 2px; border-bottom:1px dashed var(--line); cursor:pointer; }
   .rt-pick .box{ flex-shrink:0; width:20px; height:20px; border:1.6px solid var(--rule); border-radius:5px; background:var(--paper-raised); display:flex; align-items:center; justify-content:center; color:#fff; font-size:13px; }
   .rt-pick.on .box{ background:var(--red); border-color:var(--red); }
@@ -1340,7 +1343,7 @@
         { id:'b-wake',  time:'10:00', title:'기상·아침 식사', note:'햇빛 보며 시야 넓히기 1분 · 단백질 아침 · 식사가 끝나면 가계부, 영단어 10개 (10분)', place:false, menu:false },
         { id:'b-gold',  time:'11:00', title:'골든타임', note:'14:00까지 · 가장 에너지가 많이 드는 일을 먼저', place:true, menu:false },
         { id:'b-work',  time:'14:00', title:'출근·수업', note:'쉬는 종이 울리면 한숨 3회 (코로 두 번 들이마시고 입으로 길게 내쉬기)', place:false, menu:false },
-        { id:'b-home',  time:'22:30', title:'퇴근 직후·저녁 식사', note:'수업 노트 닫기 · 내일 골든타임에 첫 할 일 하나만 배치 · 23시 이후 수업 준비·업무 금지', place:false, menu:false, link:'b-gold' },
+        { id:'b-home',  time:'22:30', title:'퇴근 직후·저녁 식사', note:'수업 노트 닫기 · 내일 할일을 골든타임·집안일·자유시간에 미리 배치 · 23시 이후 수업 준비·업무 금지', place:false, menu:false, link:'b-gold' },
         { id:'b-chore', time:'23:00', title:'집안일', note:'설거지·정리·빨래 개기', place:true, menu:false },
         { id:'b-free',  time:'23:30', title:'자유시간', note:'수업 준비·업무만 빼고 마음대로', place:true, menu:true },
         { id:'b-wash',  time:'00:40', title:'세수·양치', note:'', place:false, menu:false },
@@ -1364,7 +1367,10 @@
     if(!Array.isArray(r.days)) r.days = [1,2,3,4,5];
     if(!Array.isArray(r.menu)) r.menu = [];
     if(!Array.isArray(r.rules)) r.rules = [];
-    r.blocks.forEach(b=>{ if(b.id==='b-home' && b.link===undefined && r.blocks.some(x=> x.id==='b-gold')) b.link = 'b-gold'; });
+    r.blocks.forEach(b=>{
+      if(b.id==='b-home' && b.link===undefined && r.blocks.some(x=> x.id==='b-gold')) b.link = 'b-gold';
+      if(b.id==='b-home' && b.note==='수업 노트 닫기 · 내일 골든타임에 첫 할 일 하나만 배치 · 23시 이후 수업 준비·업무 금지') b.note = '수업 노트 닫기 · 내일 할일을 골든타임·집안일·자유시간에 미리 배치 · 23시 이후 수업 준비·업무 금지';
+    });
     return r;
   }
 
@@ -1473,12 +1479,11 @@
         if(b.menu) body.appendChild(buildMenuChips());
         line.appendChild(body);
       }
-      const tgt = b.link ? routine.blocks.find(x=> x.id===b.link) : null;
-      if(tgt){
-        const lb = mk('button','rt-place','내일 '+tgt.title+' 배치');
-        lb.type = 'button'; lb.dataset.link = tgt.id;
+      if(b.link){
+        const lb = mk('button','rt-place','내일 할일 한꺼번에 배치');
+        lb.type = 'button'; lb.dataset.plan = '1';
         lb.style.marginLeft = '50px';
-        lb.onclick = ()=> openPicker(tgt.id, 'tomorrow');
+        lb.onclick = ()=> openPlanner();
         line.appendChild(lb);
       }
     }
@@ -1520,6 +1525,9 @@
     const menuB = mk('button','rt-btn','빈 시간 메뉴 편집');
     menuB.type = 'button'; menuB.onclick = ()=> openMenuSheet(false);
     full.appendChild(menuB);
+    const planB = mk('button','rt-btn','내일 할일 한꺼번에 배치');
+    planB.type = 'button'; planB.id = 'rtPlanBtn'; planB.onclick = ()=> openPlanner();
+    full.appendChild(planB);
 
     full.appendChild(mk('div','rt-sub','루틴을 쓰는 요일'));
     const wd = mk('div','wd');
@@ -1689,6 +1697,48 @@
         { label:'저장', primary:true, id:'rtMenuSave', fn:()=>{
           routine.menu = draft.filter(m=> m.label.trim()).map(m=> ({ id:m.id, icon:m.icon, label:m.label.trim() }));
           persist(); renderRoutine(); closeSheet(); showToast('메뉴를 저장했어요');
+        }}
+      ]);
+    });
+  }
+
+  // 내일 할일을 한 화면에서 전부 블록에 배치 (할일마다 블록 고르기)
+  function openPlanner(){
+    const target = addDaysIso(logicalIso(), 1);
+    const cands = todos.filter(t=> t.date===target).sort((a,b)=> kindRank(a)-kindRank(b));
+    const draft = {};
+    cands.forEach(t=>{ draft[t.id] = t.block || ''; });
+    openSheet(body=>{
+      body.appendChild(mk('h3',null,'내일 할일 배치 · '+dayLabelFor(target)));
+      const list = mk('div'); list.id = 'rtPlanList';
+      body.appendChild(list);
+      if(cands.length===0){
+        list.appendChild(mk('div','cycle-empty','내일 할일이 아직 없어요. 먼저 할일을 추가해주세요.'));
+      }
+      cands.forEach(t=>{
+        const row = mk('div','rt-plan');
+        row.dataset.id = t.id;
+        row.appendChild(mk('span','t '+kindClass(t), t.text));
+        const sel = document.createElement('select');
+        sel.setAttribute('aria-label','배치할 블록');
+        const none = document.createElement('option'); none.value = ''; none.textContent = '배치 안 함'; sel.appendChild(none);
+        sortedBlocks().filter(b=> b.place || b.id===t.block).forEach(b=>{
+          const o = document.createElement('option'); o.value = b.id; o.textContent = b.title; sel.appendChild(o);
+        });
+        sel.value = draft[t.id];
+        sel.onchange = ()=>{ draft[t.id] = sel.value; };
+        row.appendChild(sel);
+        list.appendChild(row);
+      });
+      sheetBtns(body, [
+        { label:'취소', fn:closeSheet },
+        { label:'저장', primary:true, id:'rtPlanOk', fn:()=>{
+          let cnt = 0;
+          cands.forEach(t=>{
+            if(draft[t.id]){ t.block = draft[t.id]; cnt++; } else delete t.block;
+          });
+          persist(); renderAll(); closeSheet();
+          showToast(cnt ? '내일 할일 '+cnt+'개를 배치했어요' : '배치를 비웠어요');
         }}
       ]);
     });

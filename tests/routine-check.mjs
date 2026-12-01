@@ -302,28 +302,57 @@ await ok('아직 시작 전인 블록(05:00의 골든타임)은 오늘이 기본
   assert.match(await page.locator('#rtSheet .slot-btn.selected').textContent(), /오늘/);
 });
 
-await ok('퇴근 직후(22:40): "내일 골든타임 배치" 바로가기 → 내일 탭이 열려서 배치됨', at('2026-12-01', '22:40'), async ({ page, state }) => {
+await ok('퇴근 직후(22:40): "내일 할일 한꺼번에 배치" → 내일 할일마다 블록을 골라 한 번에 저장', at('2026-12-01', '22:40'), async ({ page, state }) => {
   assert.equal(await page.locator('.rt-line.cur .rt-name').textContent(), '퇴근 직후·저녁 식사');
-  await page.click('.rt-line.cur button[data-link="b-gold"]');
+  await page.click('.rt-line.cur button[data-plan="1"]');
   await page.waitForSelector('#rtSheet.show');
-  assert.match(await page.locator('#rtSheet h3').textContent(), /골든타임에 배치/);
-  assert.match(await page.locator('#rtSheet .slot-btn.selected').textContent(), /내일/);
-  await page.click('#rtPickList .rt-pick');
-  await page.click('#rtPickOk');
+  assert.match(await page.locator('#rtSheet h3').textContent(), /내일 할일 배치/);
+  assert.equal(await page.locator('#rtPlanList .rt-plan').count(), 3);             // 내일 할일만 (오늘 할일은 없음)
+  const opts = await page.locator('#rtPlanList .rt-plan').first().locator('option').allTextContents();
+  assert.deepEqual(opts, ['배치 안 함', '골든타임', '집안일', '자유시간']);
+  await page.locator('.rt-plan[data-id="a"] select').selectOption('b-gold');
+  await page.locator('.rt-plan[data-id="b"] select').selectOption('b-gold');
+  await page.locator('.rt-plan[data-id="c"] select').selectOption('b-chore');
+  await page.click('#rtPlanOk');
   await settle(page);
-  assert.equal(state.data.todos.find(x => x.id === 'tm').block, 'b-gold');
-}, { todos: [td('tm', '내일 첫 일', '2026-12-02')], history: {}, rules: {} });
+  const by = id => state.data.todos.find(x => x.id === id);
+  assert.equal(by('a').block, 'b-gold'); assert.equal(by('b').block, 'b-gold'); assert.equal(by('c').block, 'b-chore');
+  assert.equal('block' in by('today'), false);
+}, { todos: [td('today', '오늘 일', '2026-12-01'), td('a', '내일 가', '2026-12-02'), td('b', '내일 나', '2026-12-02'), td('c', '내일 다', '2026-12-02', { slot: 'after' })], history: {}, rules: {} });
+
+await ok('한꺼번에 배치: 이미 배치한 건 미리 선택돼 있고 "배치 안 함"으로 바꾸면 풀림, 전체 보기 버튼으로도 열림', at('2026-12-01', '14:41'), async ({ page, state }) => {
+  await page.click('#rtToggle');
+  await page.click('#rtPlanBtn');
+  await page.waitForSelector('#rtSheet.show');
+  assert.equal(await page.locator('.rt-plan[data-id="a"] select').inputValue(), 'b-free');
+  await page.locator('.rt-plan[data-id="a"] select').selectOption('');
+  await page.click('#rtPlanOk');
+  await settle(page);
+  assert.equal('block' in state.data.todos.find(x => x.id === 'a'), false);
+}, { todos: [td('a', '내일 가', '2026-12-02', { block: 'b-free' })], history: {}, rules: {} });
+
+await ok('내일 할일이 없으면 안내 문구', at('2026-12-01', '22:40'), async ({ page }) => {
+  await page.click('.rt-line.cur button[data-plan="1"]');
+  assert.match(await page.locator('#rtPlanList').textContent(), /내일 할일이 아직 없어요/);
+});
 
 await ok('다음날 11:30에는 전날 밤 배치한 할일이 골든타임 아래에 그대로 보임(넘어가지 않음)', at('2026-12-02', '11:30'), async ({ page, state }) => {
   assert.equal(await page.locator('.rt-line.cur .rt-item .item-text').textContent(), '내일 첫 일');
   assert.equal(state.data.todos.find(x => x.id === 'tm').block, 'b-gold');
 }, { todos: [td('tm', '내일 첫 일', '2026-12-02', { block: 'b-gold' })], history: {}, rules: {} });
 
-await ok('이미 저장돼 있던 루틴(바로가기 항목 없음)도 퇴근 직후 바로가기가 생김', at('2026-12-01', '22:40'), async ({ page }) => {
-  assert.equal(await page.locator('.rt-line.cur button[data-link="b-gold"]').count(), 1);
+await ok('이미 저장돼 있던 루틴(바로가기 항목 없음)도 퇴근 직후 바로가기가 생기고 옛 기본 문구는 새 문구로', at('2026-12-01', '22:40'), async ({ page }) => {
+  assert.equal(await page.locator('.rt-line.cur button[data-plan="1"]').count(), 1);
+  assert.match(await page.locator('.rt-line.cur .rt-note').textContent(), /내일 할일을 골든타임·집안일·자유시간에 미리 배치/);
 }, { todos: [], history: {}, rules: {}, routine: { days: [1,2,3,4,5], menu: [], rules: [], blocks: [
   { id: 'b-gold', time: '11:00', title: '골든타임', note: '', place: true, menu: false },
-  { id: 'b-home', time: '22:30', title: '퇴근 직후·저녁 식사', note: '', place: false, menu: false } ] } });
+  { id: 'b-home', time: '22:30', title: '퇴근 직후·저녁 식사', note: '수업 노트 닫기 · 내일 골든타임에 첫 할 일 하나만 배치 · 23시 이후 수업 준비·업무 금지', place: false, menu: false } ] } });
+
+await ok('직접 고친 퇴근 직후 문구는 그대로 둠', at('2026-12-01', '22:40'), async ({ page }) => {
+  assert.equal(await page.locator('.rt-line.cur .rt-note').textContent(), '내가 쓴 문구');
+}, { todos: [], history: {}, rules: {}, routine: { days: [1,2,3,4,5], menu: [], rules: [], blocks: [
+  { id: 'b-gold', time: '11:00', title: '골든타임', note: '', place: true, menu: false },
+  { id: 'b-home', time: '22:30', title: '퇴근 직후·저녁 식사', note: '내가 쓴 문구', place: false, menu: false, link: 'b-gold' } ] } });
 
 await ok('지나간 블록(골든타임)에 배치한 할일 내용도 지난 줄·전체 보기에 보이고, 거기서 완료할 수 있음', at('2026-12-01', '14:41'), async ({ page, state }) => {
   assert.equal(await page.locator('.rt-line.prev .rt-item .item-text').textContent(), '수업 준비');
